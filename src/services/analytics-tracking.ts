@@ -147,9 +147,9 @@ export class Tracking {
      * update that brings this SDK to an existing install sends neither event:
      * the install was updated, so it is not a first open, and there is no marker
      * yet to compare versions with. Without the SDK's native module (Expo Go),
-     * an existing install is told apart only by a saved session for this
-     * client's project, and `app_updated` is never sent. Neither event is sent
-     * on the web. The event is saved until the endpoint accepts it,
+     * every install's first start sends `first_open` and `app_updated` is never
+     * sent. Neither event is sent on the web. The event is saved until the
+     * endpoint accepts it,
      * so a failed send is retried on the next app start. The check runs once per
      * run, whatever the number of `Tracking` instances or `start` calls.
      */
