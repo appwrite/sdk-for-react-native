@@ -276,7 +276,7 @@ tracking.start();
 const push = new Push(client).setTracking(tracking);
 ```
 
-`tracking.start()` also sends `first_open` once per install and `app_updated` on the first start after the app's version changes. A reinstall or "clear data" counts as a new install. With another push provider, call `tracking.pushReceived({ messageId, campaign })` and `tracking.pushOpened({ messageId, campaign })` from its handlers. `push_received` is best effort: on iOS, and on Android while the app is killed, the app's code often does not run when a notification arrives.
+`tracking.start()` also sends `first_open` once per install and `app_updated` on the first start after the app's version changes. A reinstall counts as a new install; an app update that adds the SDK to an existing install does not. With another push provider, call `tracking.pushReceived({ messageId, campaign })` and `tracking.pushOpened({ messageId, campaign })` from its handlers. `push_received` is best effort: on iOS, and on Android while the app is killed, the app's code often does not run when a notification arrives.
 
 Report screens from React Navigation by spreading `trackNavigation` onto the container:
 

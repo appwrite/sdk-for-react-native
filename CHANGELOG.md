@@ -1,5 +1,9 @@
 # Change log
 
+## 3.5.2
+
+* Fixed: `Tracking.start()` no longer sends `first_open` when an app update brings the SDK to an existing install
+
 ## 3.5.1
 
 * Fixed: examples `await` methods that return a `Promise`

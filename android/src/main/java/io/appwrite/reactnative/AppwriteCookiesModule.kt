@@ -9,14 +9,18 @@ import com.facebook.react.bridge.ReactMethod
 class AppwriteCookiesModule(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
     override fun getName(): String = NAME
 
-    // Read by Tracking for app_updated, so the SDK needs no app-info dependency.
+    // Read by Tracking for first_open and app_updated, so the SDK needs no app-info dependency. `updated` says
+    // whether this install was updated from an earlier version of the app.
     override fun getConstants(): Map<String, Any> {
-        val version = try {
-            reactApplicationContext.packageManager.getPackageInfo(reactApplicationContext.packageName, 0).versionName
+        val info = try {
+            reactApplicationContext.packageManager.getPackageInfo(reactApplicationContext.packageName, 0)
         } catch (e: Exception) {
             null
         }
-        return mapOf("appVersion" to (version ?: ""))
+        return mapOf(
+            "appVersion" to (info?.versionName ?: ""),
+            "updated" to (info != null && info.lastUpdateTime > info.firstInstallTime),
+        )
     }
 
     @ReactMethod
