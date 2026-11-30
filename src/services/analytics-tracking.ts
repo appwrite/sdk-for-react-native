@@ -65,9 +65,11 @@ export type NavigationTrackingOptions = {
     onStateChange?(state: unknown): void;
 };
 
-/** The SDK's native cookie module, which also exports the app's version. */
+/** The SDK's native cookie module, which also exports the app's version and install state. */
 type NativeCookies = {
     appVersion?: string;
+    /** Whether this install was updated from an earlier version of the app. */
+    updated?: boolean;
     session(url: string, project: string): Promise<string | null>;
 };
 
@@ -141,11 +143,13 @@ export class Tracking {
      * `first_open` is sent once per install, `app_updated` (with
      * `previousVersion` and `version`) on the first start after the app's
      * version changes. Both rely on a marker file in the app's documents
-     * directory, so a reinstall or "clear data" counts as a new install. An
-     * existing install upgrading to this SDK is not counted when it has a saved
-     * session; without one its first start after the upgrade counts once.
-     * Neither event is sent on the web, and `app_updated` needs the SDK's native
-     * module (not in Expo Go). The event is saved until the endpoint accepts it,
+     * directory, so a reinstall counts as a new install. An app
+     * update that brings this SDK to an existing install sends neither event:
+     * the install was updated, so it is not a first open, and there is no marker
+     * yet to compare versions with. Without the SDK's native module (Expo Go),
+     * an existing install is told apart only by a saved session for this
+     * client's project, and `app_updated` is never sent. Neither event is sent
+     * on the web. The event is saved until the endpoint accepts it,
      * so a failed send is retried on the next app start. The check runs once per
      * run, whatever the number of `Tracking` instances or `start` calls.
      */
@@ -217,11 +221,15 @@ export class Tracking {
             await sendPending(json);
             return;
         }
-        // Before the marker: the app's first request can save a session meanwhile.
-        const ranBefore = cookies
-            ? (await cookies.session(endpoint, project).catch(() => null)) !==
-              null
-            : false;
+        // With no marker, an updated install ran an earlier version without this SDK. The session check runs before
+        // the marker, as the app's first request can save a session meanwhile.
+        const ranBefore =
+            cookies?.updated === true ||
+            (cookies
+                ? (await cookies
+                      .session(endpoint, project)
+                      .catch(() => null)) !== null
+                : false);
         const previous = await read(marker);
         if (previous === version) {
             return;

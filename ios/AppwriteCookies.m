@@ -12,11 +12,21 @@ RCT_EXPORT_MODULE()
     return NO;
 }
 
-// Read by Tracking for app_updated, so the SDK needs no app-info dependency.
+// Read by Tracking for first_open and app_updated, so the SDK needs no app-info dependency.
 - (NSDictionary *)constantsToExport
 {
     NSString *version = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
-    return @{@"appVersion": version ?: @""};
+    return @{@"appVersion": version ?: @"", @"updated": @([self updated])};
+}
+
+// Whether this install was updated from an earlier version of the app. An update replaces the app bundle and keeps
+// the data container, so only an updated install has a container older than its bundle.
+- (BOOL)updated
+{
+    NSFileManager *files = [NSFileManager defaultManager];
+    NSDate *installed = [[files attributesOfItemAtPath:NSHomeDirectory() error:nil] fileCreationDate];
+    NSDate *bundled = [[files attributesOfItemAtPath:[[NSBundle mainBundle] bundlePath] error:nil] fileCreationDate];
+    return installed != nil && bundled != nil && [installed compare:bundled] == NSOrderedAscending;
 }
 
 RCT_EXPORT_METHOD(session:(NSString *)url
