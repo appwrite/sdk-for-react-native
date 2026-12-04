@@ -8,7 +8,7 @@ const client = new Client()
 const account = new Account(client);
 
 const result = await account.updateRecoveryOTP({
-    userId: '<USER_ID>',
+    tokenId: '<TOKEN_ID>',
     secret: '<SECRET>',
     password: 'password',
 });
