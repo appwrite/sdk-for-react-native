@@ -335,7 +335,11 @@ export class Realtime {
                     this.onErrorCallbacks.forEach((callback) =>
                         callback(error),
                     );
-                    reject(error);
+                    // Not a rejection: the close event that follows reconnects, and
+                    // handleResponseConnected sends every active subscription again.
+                    // Rejecting would fail subscribe() for a subscription that stays
+                    // live, leaving the caller no handle to close it.
+                    resolve();
                 });
             } catch (error) {
                 reject(error);

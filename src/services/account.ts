@@ -5465,6 +5465,9 @@ export class Account extends Service {
         const uri = new URL(this.client.config.endpoint + apiPath);
         apiPayload['project'] = this.client.config.project;
 
+        if (this.client.config.environment) {
+            apiPayload['environment'] = this.client.config.environment;
+        }
         for (const [key, value] of Object.entries(
             Service.flatten(apiPayload),
         )) {
@@ -6781,6 +6784,9 @@ export class Account extends Service {
         const uri = new URL(this.client.config.endpoint + apiPath);
         apiPayload['project'] = this.client.config.project;
 
+        if (this.client.config.environment) {
+            apiPayload['environment'] = this.client.config.environment;
+        }
         for (const [key, value] of Object.entries(
             Service.flatten(apiPayload),
         )) {

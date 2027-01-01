@@ -1,5 +1,10 @@
 # Change log
 
+## 4.0.1
+
+* Fixed: `createOAuth2Session` and `createOAuth2Token` send the environment set on the client, so users sign in to that environment instead of the parent project
+* Fixed: Realtime `subscribe` no longer rejects when the socket errors while connecting; it reconnects and returns the subscription
+
 ## 4.0.0
 
 * Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`. Token creation returned the existing account's ID, revealing whether an email or phone was registered; tokens are now redeemed by their own `$id`
