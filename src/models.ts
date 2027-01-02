@@ -1196,6 +1196,14 @@ export namespace Models {
          * Team preferences as a key-value object
          */
         prefs: Preferences;
+        /**
+         * Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
+         */
+        ssoRequired: boolean;
+        /**
+         * How long a single sign-on session reaches the team, in seconds, before the member has to sign in through single sign-on again. Applies while `ssoRequired` is true. 0 means no limit.
+         */
+        ssoDuration: number;
     };
 
     /**
