@@ -1196,6 +1196,14 @@ export namespace Models {
          * Team preferences as a key-value object
          */
         prefs: Preferences;
+        /**
+         * Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method.
+         */
+        ssoRequired: boolean;
+        /**
+         * How long a single sign-on session reaches the team, in seconds, before the member has to sign in through single sign-on again. Applies while `ssoRequired` is true. 0 means no limit.
+         */
+        ssoDuration: number;
     };
 
     /**
@@ -1442,6 +1450,20 @@ export namespace Models {
          * Country name.
          */
         countryName: string;
+    };
+
+    /**
+     * Metric
+     */
+    export type Metric = {
+        /**
+         * The value of this metric at the timestamp.
+         */
+        value: number;
+        /**
+         * The date at which this metric was aggregated in ISO 8601 format.
+         */
+        date: string;
     };
 
     /**
@@ -2006,6 +2028,32 @@ export namespace Models {
          * Stored caption size in bytes.
          */
         size: number;
+    };
+
+    /**
+     * UsageApp
+     */
+    export type UsageApp = {
+        /**
+         * Time range of the usage stats.
+         */
+        range: string;
+        /**
+         * Current number of teams that have the application installed.
+         */
+        installationsTotal: number;
+        /**
+         * Current number of users who have authorized the application.
+         */
+        usersTotal: number;
+        /**
+         * Number of installations at the end of each period.
+         */
+        installations: Metric[];
+        /**
+         * Number of authorized users at the end of each period.
+         */
+        users: Metric[];
     };
 
     /**
@@ -2730,5 +2778,33 @@ export namespace Models {
          * List of keys.
          */
         keys: AppKey[];
+    };
+
+    /**
+     * SSO sign-in providers list
+     */
+    export type SsoSignInProviderList = {
+        /**
+         * Total number of providers that matched your query.
+         */
+        total: number;
+        /**
+         * List of providers.
+         */
+        providers: SsoSignInProvider[];
+    };
+
+    /**
+     * SSOSignInProvider
+     */
+    export type SsoSignInProvider = {
+        /**
+         * Identity provider ID, passed to `account.createSSOSession`.
+         */
+        $id: string;
+        /**
+         * Name of the identity provider, shown on the sign-in page.
+         */
+        name: string;
     };
 }
