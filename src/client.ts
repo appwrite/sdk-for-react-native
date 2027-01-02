@@ -300,7 +300,7 @@ class Client {
         'x-sdk-name': 'React Native',
         'x-sdk-platform': 'client',
         'x-sdk-language': 'reactnative',
-        'x-sdk-version': '4.0.1',
+        'x-sdk-version': '4.1.0',
         'X-Appwrite-Response-Format': '2.7.2',
     };
 

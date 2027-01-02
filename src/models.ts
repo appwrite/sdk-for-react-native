@@ -1445,6 +1445,20 @@ export namespace Models {
     };
 
     /**
+     * Metric
+     */
+    export type Metric = {
+        /**
+         * The value of this metric at the timestamp.
+         */
+        value: number;
+        /**
+         * The date at which this metric was aggregated in ISO 8601 format.
+         */
+        date: string;
+    };
+
+    /**
      * Headers
      */
     export type Headers = {
@@ -2006,6 +2020,32 @@ export namespace Models {
          * Stored caption size in bytes.
          */
         size: number;
+    };
+
+    /**
+     * UsageApp
+     */
+    export type UsageApp = {
+        /**
+         * Time range of the usage stats.
+         */
+        range: string;
+        /**
+         * Current number of teams that have the application installed.
+         */
+        installationsTotal: number;
+        /**
+         * Current number of users who have authorized the application.
+         */
+        usersTotal: number;
+        /**
+         * Number of installations at the end of each period.
+         */
+        installations: Metric[];
+        /**
+         * Number of authorized users at the end of each period.
+         */
+        users: Metric[];
     };
 
     /**
@@ -2730,5 +2770,33 @@ export namespace Models {
          * List of keys.
          */
         keys: AppKey[];
+    };
+
+    /**
+     * SSO sign-in providers list
+     */
+    export type SsoSignInProviderList = {
+        /**
+         * Total number of providers that matched your query.
+         */
+        total: number;
+        /**
+         * List of providers.
+         */
+        providers: SsoSignInProvider[];
+    };
+
+    /**
+     * SSOSignInProvider
+     */
+    export type SsoSignInProvider = {
+        /**
+         * Identity provider ID, passed to `account.createSSOSession`.
+         */
+        $id: string;
+        /**
+         * Name of the identity provider, shown on the sign-in page.
+         */
+        name: string;
     };
 }
